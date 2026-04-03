@@ -2,14 +2,14 @@
 pipeline {
   agent { label 'build' }
    environment { 
-        registry = "aathir007/democicd" 
+        registry = "devaraj74/democicd" 
         registryCredential = 'dockerhub' 
    }
 
   stages {
     stage('Checkout') {
       steps {
-        git branch: 'main', credentialsId: 'GitCred', url: 'https://github.com/AathirLaeeque/DevSecOps.git'
+        git branch: 'main', credentialsId: 'GitCred', url: 'https://github.com/NMIT-1NT23CS074/Devops-pipeline.git'
       }
     }
   
@@ -62,7 +62,7 @@ pipeline {
         echo "Build Docker Image"
         script {
                docker.withRegistry( '', registryCredential ) { 
-                 myImage = docker.build registry
+                myImage = docker.build("${registry}:latest")
                  myImage.push()
                 }
         }
@@ -72,14 +72,14 @@ pipeline {
    stage('Stage VII: Scan Image ') {
       steps { 
         echo "Scanning Image for Vulnerabilities"
-        sh "trivy image --scanners vuln --offline-scan aathir007/democicd:latest > trivyresults.txt"
+        sh "trivy image --scanners vuln --offline-scan devaraj74/democicd:latest > trivyresults.txt"
         }
     }
           
    stage('Stage VIII: Smoke Test ') {
       steps { 
         echo "Smoke Test the Image"
-        sh "docker run -d --name smokerun -p 8080:8080 aathir007/democicd"
+        sh "docker run -d --name smokerun -p 8080:8080 devaraj74/democicd"
         sh "sleep 90; ./check.sh"
         sh "docker rm --force smokerun"
         }
