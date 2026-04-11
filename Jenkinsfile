@@ -8,7 +8,7 @@ pipeline {
   
   environment { 
     registry = "devaraj74/democicd" 
-    registryCredential = 'dockerhub' 
+    registryCredential = 'docker-cred' 
   }
 
   stages {
