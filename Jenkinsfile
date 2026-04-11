@@ -5,10 +5,11 @@ pipeline {
         jdk 'jdk17'
         maven 'maven3'
     }
-  // environment { 
-  //   registry = "devaraj74/democicd" 
-  //   registryCredential = 'dockerhub' 
-  // }
+  
+  environment { 
+    registry = "devaraj74/democicd" 
+    registryCredential = 'dockerhub' 
+  }
 
   stages {
 
