@@ -1,10 +1,10 @@
 pipeline {
   agent any
 
-  tools{
-        jdk 'jdk17'
-        maven 'maven3'
-    }
+  tools {
+    jdk 'jdk17'
+    maven 'maven3'
+  }
   
   environment { 
     registry = "devaraj74/democicd" 
@@ -13,20 +13,17 @@ pipeline {
 
   stages {
 
-   
-
-    stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main', changelog: false, credentialsId: 'Git-cred', poll: false, url: 'https://github.com/NMIT-1NT23CS074/Devops-pipeline.git'
-            }
-        }
+    stage('Checkout') {
+      steps {
+        git branch: 'main', changelog: false, credentialsId: 'Git-cred', poll: false, url: 'https://github.com/NMIT-1NT23CS074/Devops-pipeline.git'
+      }
+    }
         
-         stage('COMPILE') {
-            steps {
-                sh "mvn clean compile -DskipTests=true"
-            }
-        }
+    stage('COMPILE') {
+      steps {
+        sh "mvn clean compile -DskipTests=true -U"
+      }
+    }
 
     stage('Stage II: Code Coverage') {
       steps {
@@ -38,7 +35,7 @@ pipeline {
     stage('Stage III: SCA') {
       steps { 
         echo "Running Software Composition Analysis using OWASP Dependency-Check ..."
-        sh "mvn org.owasp:dependency-check-maven:check"
+        sh "mvn org.owasp:dependency-check-maven:check -U"
       }
     }
 
@@ -94,7 +91,8 @@ pipeline {
       steps { 
         echo "Smoke Test the Image"
         sh "docker run -d --name smokerun -p 8080:8080 ${registry}:latest"
-        sh "sleep 90; ./check.sh"
+        sh "sleep 90"
+        sh "./check.sh"
         sh "docker rm --force smokerun"
       }
     }
