@@ -1,30 +1,31 @@
 pipeline {
-  agent { label 'build' }
+  agent any
 
-  tools {
-    jdk 'jdk8'
-    maven 'maven'
-  }
-
-  environment { 
-    registry = "devaraj74/democicd" 
-    registryCredential = 'dockerhub' 
-  }
+  tools{
+        jdk 'jdk17'
+        maven 'maven3'
+    }
+  // environment { 
+  //   registry = "devaraj74/democicd" 
+  //   registryCredential = 'dockerhub' 
+  // }
 
   stages {
 
-    stage('Checkout') {
-      steps {
-        git branch: 'main', credentialsId: 'GitCred', url: 'https://github.com/NMIT-1NT23CS074/Devops-pipeline.git'
-      }
-    }
-  
-    stage('Stage I: Build') {
-      steps {
-        echo "Building Jar Component ..."
-        sh "mvn clean package"
-      }
-    }
+   
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', changelog: false, credentialsId: 'Git-cred', poll: false, url: 'https://github.com/NMIT-1NT23CS074/Devops-pipeline.git'
+            }
+        }
+        
+         stage('COMPILE') {
+            steps {
+                sh "mvn clean compile -DskipTests=true"
+            }
+        }
 
     stage('Stage II: Code Coverage') {
       steps {
